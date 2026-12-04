@@ -52,18 +52,22 @@
       margin-top: 36px;
       display: flex;
       justify-content: center;
-      gap: 28px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     .links a {
+      display: inline-block;
+      padding: 10px 24px;
       font-size: 18px;
       color: #21618c;
+      border: 1.5px solid #21618c;
+      border-radius: 10px;
       text-decoration: none;
     }
 
     .links a:hover {
-      text-decoration: underline;
+      background: rgba(33, 97, 140, 0.1);
     }
 
     .theme-toggle {
@@ -101,6 +105,11 @@
 
     body.dark .links a {
       color: #7fb8dd;
+      border-color: #7fb8dd;
+    }
+
+    body.dark .links a:hover {
+      background: rgba(127, 184, 221, 0.12);
     }
 
     body.dark .theme-toggle .sun {
@@ -133,11 +142,12 @@
 
       .links {
         margin-top: 28px;
-        gap: 18px 24px;
+        gap: 12px;
       }
 
       .links a {
         font-size: 16px;
+        padding: 8px 18px;
       }
     }
   </style>
@@ -160,7 +170,7 @@
     </p>
     <nav class="links">
       <a href="#">我的邮箱</a>
-      <a href="#">我的微信</a>
+      <a href="#">我的微博</a>
       <a href="#">我的项目</a>
     </nav>
   </main>
