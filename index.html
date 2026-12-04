@@ -65,9 +65,44 @@
     .links a:hover {
       text-decoration: underline;
     }
+
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 18px;
+      line-height: 1;
+      color: #1b4965;
+      background: #fff;
+      border: 1px solid #9fc6d8;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    body.dark {
+      background: #12222e;
+      color: #c9d6de;
+    }
+
+    body.dark h1 {
+      color: #9fc9e8;
+    }
+
+    body.dark .links a {
+      color: #7fb8dd;
+    }
+
+    body.dark .theme-toggle {
+      color: #c9d6de;
+      background: #1d3444;
+      border-color: #3d5a6e;
+    }
   </style>
 </head>
 <body>
+  <button class="theme-toggle" type="button" aria-label="切换深色模式">☀️</button>
   <main>
     <img class="avatar" src="avatar.png" alt="羽入的头像">
     <h1>羽入</h1>
@@ -80,5 +115,12 @@
       <a href="https://www.kimi.com/">我的项目</a>
     </nav>
   </main>
+  <script>
+    const toggleBtn = document.querySelector('.theme-toggle');
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      toggleBtn.textContent = isDark ? '🌙' : '☀️';
+    });
+  </script>
 </body>
 </html>
