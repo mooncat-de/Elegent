@@ -149,8 +149,22 @@
       box-shadow: 0 0 8px rgba(180, 220, 255, 0.8);
     }
 
+    .brightness-value {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      min-width: 40px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      opacity: 0;
+      transform: translateX(14px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
     .brightness-control:hover .brightness-slider,
-    .brightness-control:focus-within .brightness-slider {
+    .brightness-control:focus-within .brightness-slider,
+    .brightness-control:hover .brightness-value,
+    .brightness-control:focus-within .brightness-value {
       opacity: 1;
       transform: translateX(0);
       pointer-events: auto;
@@ -219,10 +233,11 @@
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
   <div class="brightness-control">
-    <input class="brightness-slider" type="range" min="0" max="100" value="60" aria-label="星星亮度调节">
+    <span class="brightness-value" aria-hidden="true">100%</span>
+    <input class="brightness-slider" type="range" min="0" max="100" value="100" aria-label="星星亮度调节">
     <button class="sun-toggle" type="button" aria-label="星星亮度" title="调节星星亮度">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="4.8" fill="#fff"/>
+        <circle cx="12" cy="12" r="4.8" fill="none" stroke="#fff" stroke-width="1.8"/>
         <g class="rays" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
           <line x1="12" y1="4.8" x2="12" y2="1.6"/>
           <line x1="12" y1="19.2" x2="12" y2="22.4"/>
@@ -355,16 +370,23 @@
 
       const slider = document.querySelector('.brightness-slider');
       const sunBtn = document.querySelector('.sun-toggle');
+      const sliderLabel = document.querySelector('.brightness-value');
 
       function applyBrightness() {
-        const v = Number(slider.value) / 100;
-        const brightness = 0.25 + v * 1.25;
+        const percent = Number(slider.value);
+        const brightness = 0.2 + (percent / 100) * 0.8;
         document.documentElement.style.setProperty('--star-brightness', brightness);
-        sunBtn.style.setProperty('--ray-scale', (0.5 + 0.5 * v).toFixed(3));
-        sunBtn.style.setProperty('--ray-opacity', Math.min(1, v / 0.6).toFixed(3));
+        const t = percent / 100;
+        sunBtn.style.setProperty('--ray-scale', (0.5 + 0.5 * t).toFixed(3));
+        sunBtn.style.setProperty('--ray-opacity', Math.min(1, t / 0.6).toFixed(3));
+        sliderLabel.textContent = percent + '%';
       }
 
       slider.addEventListener('input', applyBrightness);
+      sunBtn.addEventListener('click', () => {
+        slider.value = Number(slider.value) < 50 ? 0 : 100;
+        applyBrightness();
+      });
       applyBrightness();
     })();
   </script>
