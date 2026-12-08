@@ -374,7 +374,7 @@
 
       function applyBrightness() {
         const percent = Number(slider.value);
-        const brightness = 0.2 + (percent / 100) * 0.8;
+        const brightness = 0.4 + (percent / 100) * 0.8;
         document.documentElement.style.setProperty('--star-brightness', brightness);
         const t = percent / 100;
         sunBtn.style.setProperty('--ray-scale', (0.5 + 0.5 * t).toFixed(3));
@@ -384,7 +384,16 @@
 
       slider.addEventListener('input', applyBrightness);
       sunBtn.addEventListener('click', () => {
-        slider.value = Number(slider.value) < 50 ? 0 : 100;
+        const current = Number(slider.value);
+        if (current === 0) {
+          slider.value = 100;
+        } else if (current === 100) {
+          slider.value = 0;
+        } else if (current < 50) {
+          slider.value = 0;
+        } else {
+          slider.value = 100;
+        }
         applyBrightness();
       });
       applyBrightness();
